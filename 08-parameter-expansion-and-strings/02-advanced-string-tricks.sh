@@ -6,7 +6,7 @@
 # ==============================================================================
 
 # 1. Pure Bash URL Parser (Zero external commands spawned)
-url="https://github.com"
+url="https://github.com/repos/torvalds/linux/issues?state=open"
 
 protocol="${url%%://*}"              # https
 without_proto="${url#*://}"          # https://github.com...
