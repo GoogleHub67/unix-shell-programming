@@ -1,0 +1,19 @@
+name: ShellCheck Lint
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  shellcheck:
+    name: Lint Shell Scripts
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Run ShellCheck on all .sh files
+        run: |
+          find . -type f -name "*.sh" -exec shellcheck {} +
