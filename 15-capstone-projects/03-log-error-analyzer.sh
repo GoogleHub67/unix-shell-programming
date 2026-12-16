@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# shellcheck disable=SC2329
 # ==============================================================================
 # Script Name:  03-log-error-analyzer.sh
 # Description:  Analyzes HTTP access logs for error rates, top IPs, and endpoints.
@@ -11,7 +12,6 @@ TMP_LOG=""
 cleanup() { [[ -n "$TMP_LOG" ]] && rm -f "$TMP_LOG"; }
 trap cleanup EXIT
 
-# If no log path is provided, generate realistic sample data for immediate testing
 if [[ $# -eq 0 ]]; then
     TMP_LOG=$(mktemp)
     cat <<'EOF' > "$TMP_LOG"
