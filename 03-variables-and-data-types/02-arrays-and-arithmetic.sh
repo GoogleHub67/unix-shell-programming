@@ -32,13 +32,13 @@ servers+=("worker-01")
 
 echo "First server:    ${servers[0]}"
 echo "Third server:    ${servers[2]}"
-echo "All servers:     ${servers[@]}"
+echo "All servers:     ${servers[*]}"
 echo "Total count:     ${#servers[@]}"
-echo "Array indices:   ${!servers[@]}"
+echo "Array indices:   ${!servers[*]}"
 
 # Delete an element
 unset 'servers[3]'
-echo "After removing index 3: ${servers[@]}"
+echo "After removing index 3: ${servers[*]}"
 
 # 3. Associative Arrays (Key-Value Maps - requires Bash 4+)
 echo ""
@@ -49,7 +49,7 @@ server_ips["db-01"]="10.0.1.20"
 server_ips["cache-01"]="10.0.1.30"
 
 echo "IP of db-01:     ${server_ips["db-01"]}"
-echo "All keys:        ${!server_ips[@]}"
-echo "All values:      ${server_ips[@]}"
+echo "All keys:        ${!server_ips[*]}"
+echo "All values:      ${server_ips[*]}"
 
 exit 0
