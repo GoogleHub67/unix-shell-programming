@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# shellcheck disable=SC2329
 # ==============================================================================
 # Script Name:  01-signal-handling.sh
 # Description:  Demonstrates catching SIGINT/SIGTERM for graceful shutdowns.
