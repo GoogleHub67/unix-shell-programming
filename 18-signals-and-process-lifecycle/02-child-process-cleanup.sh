@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# shellcheck disable=SC2329
 # ==============================================================================
 # Script Name:  02-child-process-cleanup.sh
 # Description:  Terminates spawned background child processes cleanly on exit.
