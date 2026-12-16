@@ -27,10 +27,11 @@ cat "$LOG_FILE"
 # 2. Bidirectional Co-Process ('coproc') — Two-way pipe to a background command
 echo ""
 echo "=== Bidirectional Co-Process (coproc) ==="
-coproc UPPER_PROC { tr 'a-z' 'A-Z'; }
+coproc UPPER_PROC { tr '[:lower:]' '[:upper:]'; }
 
 # Write to the co-process's stdin (${UPPER_PROC[1]})
 echo "hello from main script" >&"${UPPER_PROC[1]}"
+# shellcheck disable=SC1083
 exec {UPPER_PROC[1]}>&-  # Close write FD so 'tr' flushes and exits
 
 # Read transformed output from the co-process's stdout (${UPPER_PROC[0]})
