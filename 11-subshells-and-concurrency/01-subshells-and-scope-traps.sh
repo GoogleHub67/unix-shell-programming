@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# shellcheck disable=SC2030,SC2031
 # ==============================================================================
 # Script Name:  01-subshells-and-scope-traps.sh
 # Description:  Demonstrates subshell isolation (...) vs { ...; } and pipe traps.
@@ -6,8 +7,6 @@
 # ==============================================================================
 
 # 1. Subshell (...) Isolation
-# Great when you want to temporarily 'cd' or change variables without affecting main script
-start_dir="$PWD"
 state="INITIAL"
 
 (
@@ -34,14 +33,14 @@ printf "alpha\nbeta\ngamma\n" > "$WORK_DIR/items.txt"
 
 # BROKEN WAY: Pipe creates a subshell for 'while', so 'bad_count' stays 0 outside!
 bad_count=0
-cat "$WORK_DIR/items.txt" | while IFS= read -r item; do
+cat "$WORK_DIR/items.txt" | while IFS= read -r _item; do
     ((bad_count++))
 done
 echo "Count after piped while loop (BROKEN): $bad_count"
 
 # RIGHT WAY: Process Substitution < <(...) keeps 'while' in the main shell!
 good_count=0
-while IFS= read -r item; do
+while IFS= read -r _item; do
     ((good_count++))
 done < <(cat "$WORK_DIR/items.txt")
 echo "Count using Process Substitution (FIXED): $good_count"
