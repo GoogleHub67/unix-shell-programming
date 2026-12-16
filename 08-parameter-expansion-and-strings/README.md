@@ -27,4 +27,9 @@ Beginners often spawn slow external processes like `sed`, `awk`, or `cut` just t
 
 ## 📂 Scripts in This Module
 1. **`01-parameter-expansion.sh`** — Default values, required variable guards, slicing, prefix/suffix stripping, and case conversion.
-2. **`exercises.md`** — Practice problems for native string manipulation.
+2. **`02-advanced-string-tricks.sh`** — Pure Bash URL parsing, indirect variable expansion (`${!var}`), and batch array prefixing/suffixing.
+
+---
+
+## 🎯 Next Steps
+Run both scripts in your terminal, then complete **[exercises.md](./exercises.md)**.
