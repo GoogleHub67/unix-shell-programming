@@ -15,22 +15,17 @@ readonly MAX_RETRIES=3
 echo "Starting $app_name (v$version) with max retries: $MAX_RETRIES"
 
 # 2. Curly Braces for Clarity
-# Needed when text immediately follows the variable name
 prefix="backup"
 echo "Archive file: ${prefix}_2026.tar.gz"
 
 # 3. Single Quotes vs. Double Quotes
 user_file="My Vacation Photo.jpg"
 
+# shellcheck disable=SC2016
 echo 'Single quotes (literal): $user_file'
 echo "Double quotes (expanded): $user_file"
 
-# Why quoting matters:
-# Without quotes, filenames with spaces break commands like 'ls' or 'rm'!
-# Always write: ls "$user_file" (1 argument) instead of: ls $user_file (3 arguments)
-
 # 4. Command Substitution $(...)
-# Captures the output of a command into a variable
 today=$(date +"%Y-%m-%d")
 kernel_version=$(uname -r)
 
