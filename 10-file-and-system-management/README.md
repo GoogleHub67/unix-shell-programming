@@ -45,5 +45,10 @@ Edit your user schedule with `crontab -e`. Format:
 ---
 
 ## 📂 Scripts in This Module
-1. **`01-find-tar-and-system.sh`** — Safe `find` pipelines, creating/verifying `.tar.gz` archives, and checking disk/memory stats.
-2. **`exercises.md`** — Backup, cleanup, and `cron` scheduling tasks.
+1. **`01-find-tar-and-system.sh`** — Safe `find` pipelines, creating/verifying `.tar.gz` archives, and checking disk/system snapshots.
+2. **`02-processes-and-cron-helpers.sh`** — Preventing overlapping `cron` jobs with PID lock files, monitoring top memory processes, and managing background jobs.
+
+---
+
+## 🎯 Next Steps
+Run both scripts in your terminal, then complete **[exercises.md](./exercises.md)**.
