@@ -13,7 +13,6 @@ echo "Dynamic sequence with seq:  $(seq 1 "$max" | tr '\n' ' ')"
 echo ""
 
 # 2. Custom $IFS (Internal Field Separator) for Parsing Delimited Strings
-# Always localize IFS to a single 'read' command so it doesn't affect the rest of the script!
 csv_record="1042:alice:DevOps Engineer:/bin/bash"
 
 IFS=':' read -r uid username role shell <<< "$csv_record"
@@ -22,9 +21,11 @@ printf "UID: %s | User: %s | Role: %s | Shell: %s\n" "$uid" "$username" "$role" 
 # 3. Disabling Pathname Expansion (Globbing) with 'set -f'
 echo ""
 pattern="*.sh"
+# shellcheck disable=SC2086
 echo "Unquoted glob expands to files:   " $pattern
 
 set -f  # Disable globbing ('noglob')
+# shellcheck disable=SC2086
 echo "With 'set -f' (globbing off):    " $pattern
 set +f  # Re-enable globbing
 
