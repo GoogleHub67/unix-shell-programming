@@ -22,10 +22,11 @@ printf "Protocol: %s\nHost:     %s\nPort:     %s\nPath:     %s\nQuery:    %s\n" 
     "$protocol" "$host" "$port" "$path" "$query"
 
 # 2. Indirect Expansion (${!var_name})
-# Allows reading a variable whose name is stored inside another variable
 echo ""
 echo "=== Indirect Expansion ==="
+# shellcheck disable=SC2034
 ENV_PROD_URL="https://example.com"
+# shellcheck disable=SC2034
 ENV_STAGE_URL="https://example.com"
 
 current_env="PROD"
@@ -36,8 +37,7 @@ echo "Resolved URL for $current_env: ${!target_var}"
 echo ""
 echo "=== Batch Prefixing Array Elements ==="
 services=("auth" "billing" "notifications")
-# '#' matches start of each element; '%' matches end of each element
-echo "Docker containers: ${services[@]/#/svc-}"
-echo "Systemd units:     ${services[@]/%/.service}"
+echo "Docker containers: ${services[*]/#/svc-}"
+echo "Systemd units:     ${services[*]/%/.service}"
 
 exit 0
